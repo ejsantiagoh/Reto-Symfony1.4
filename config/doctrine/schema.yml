@@ -1,0 +1,42 @@
+Medico:
+  actAs:
+    Timestampable: ~
+  columns:
+    nombre:       { type: string(255), notnull: true }
+    apellido:     { type: string(255), notnull: true }
+    especialidad: { type: string(255) }
+    telefono:     { type: string(50) }
+    email:        { type: string(255) }
+
+Paciente:
+  actAs:
+    Timestampable: ~
+  columns:
+    nombre:           { type: string(255), notnull: true }
+    apellido:         { type: string(255), notnull: true }
+    fecha_nacimiento: { type: date }
+    telefono:         { type: string(50) }
+    email:            { type: string(255) }
+    direccion:        { type: clob }
+
+Cita:
+  actAs:
+    Timestampable: ~
+  columns:
+    medico_id:   { type: integer, notnull: true }
+    paciente_id: { type: integer, notnull: true }
+    fecha:       { type: date, notnull: true }
+    hora:        { type: time, notnull: true }
+    motivo:      { type: clob }
+    estado:      { type: string(50), default: 'Pendiente' }
+  relations:
+    Medico:
+      local:    medico_id
+      foreign:  id
+      onDelete: CASCADE
+      foreignAlias: Citas
+    Paciente:
+      local:    paciente_id
+      foreign:  id
+      onDelete: CASCADE
+      foreignAlias: Citas

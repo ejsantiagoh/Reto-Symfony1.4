@@ -1,0 +1,105 @@
+Medico:
+  medico1:
+    nombre: Juan
+    apellido: Pérez
+    especialidad: Cardiología
+    telefono: 3001234567
+    email: juan.perez@clinicamedica.com
+  medico2:
+    nombre: María
+    apellido: López
+    especialidad: Pediatría
+    telefono: 3109876543
+    email: maria.lopez@clinicamedica.com
+  medico3:
+    nombre: Carlos
+    apellido: Ramírez
+    especialidad: Neurología
+    telefono: 3155551234
+    email: carlos.ramirez@clinicamedica.com
+  medico4:
+    nombre: Ana
+    apellido: Gómez
+    especialidad: Dermatología
+    telefono: 3204445566
+    email: ana.gomez@clinicamedica.com
+  medico5:
+    nombre: Luis
+    apellido: Martínez
+    especialidad: Oncología
+    telefono: 3257778899
+    email: luis.martinez@clinicamedica.com
+
+Paciente:
+  paciente1:
+    nombre: Sofia
+    apellido: Torres
+    fecha_nacimiento: 1990-05-15
+    telefono: 3201112233
+    email: sofia.torres@gmail.com
+    direccion: Calle 123 #45-67, Bogotá
+  paciente2:
+    nombre: David
+    apellido: Ruiz
+    fecha_nacimiento: 1985-11-20
+    telefono: 3014445566
+    email: david.ruiz@hotmail.com
+    direccion: Av. Caracas #78-90, Bogotá
+  paciente3:
+    nombre: Elena
+    apellido: Vargas
+    fecha_nacimiento: 2000-03-10
+    telefono: 3157778899
+    email: elena.vargas@yahoo.com
+    direccion: Cra. 7 #12-34, Bogotá
+  paciente4:
+    nombre: Miguel
+    apellido: Ortiz
+    fecha_nacimiento: 1978-08-05
+    telefono: 3123334455
+    email: miguel.ortiz@gmail.com
+    direccion: Calle 50 #30-40, Medellín
+  paciente5:
+    nombre: Carla
+    apellido: Diaz
+    fecha_nacimiento: 1995-02-25
+    telefono: 3186667788
+    email: carla.diaz@hotmail.com
+    direccion: Av. 68 #20-30, Cali
+
+Cita:
+  cita1:
+    fecha: 2026-03-10
+    hora: 09:30:00
+    motivo: Control anual de hipertensión
+    estado: Confirmada
+    Medico: medico1
+    Paciente: paciente1
+  cita2:
+    fecha: 2026-03-11
+    hora: 14:00:00
+    motivo: Vacunación infantil
+    estado: Pendiente
+    Medico: medico2
+    Paciente: paciente2
+  cita3:
+    fecha: 2026-03-12
+    hora: 10:15:00
+    motivo: Consulta por migraña crónica
+    estado: Confirmada
+    Medico: medico3
+    Paciente: paciente3
+  cita4:
+    fecha: 2026-03-13
+    hora: 11:45:00
+    motivo: Revisión dermatológica
+    estado: Cancelada
+    Medico: medico4
+    Paciente: paciente4
+  cita5:
+    fecha: 2026-03-14
+    hora: 15:30:00
+    motivo: Consulta oncológica
+    estado: Pendiente
+    Medico: medico5
+    Paciente: paciente5

@@ -1,0 +1,5 @@
+CREATE TABLE cita (id BIGINT AUTO_INCREMENT, medico_id BIGINT NOT NULL, paciente_id BIGINT NOT NULL, fecha DATE NOT NULL, hora TIME NOT NULL, motivo LONGTEXT, estado VARCHAR(50) DEFAULT 'Pendiente', created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, INDEX medico_id_idx (medico_id), INDEX paciente_id_idx (paciente_id), PRIMARY KEY(id)) ENGINE = INNODB;
+CREATE TABLE medico (id BIGINT AUTO_INCREMENT, nombre VARCHAR(255) NOT NULL, apellido VARCHAR(255) NOT NULL, especialidad VARCHAR(255), telefono VARCHAR(50), email VARCHAR(255), created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, PRIMARY KEY(id)) ENGINE = INNODB;
+CREATE TABLE paciente (id BIGINT AUTO_INCREMENT, nombre VARCHAR(255) NOT NULL, apellido VARCHAR(255) NOT NULL, fecha_nacimiento DATE, telefono VARCHAR(50), email VARCHAR(255), direccion LONGTEXT, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL, PRIMARY KEY(id)) ENGINE = INNODB;
+ALTER TABLE cita ADD CONSTRAINT cita_paciente_id_paciente_id FOREIGN KEY (paciente_id) REFERENCES paciente(id) ON DELETE CASCADE;
+ALTER TABLE cita ADD CONSTRAINT cita_medico_id_medico_id FOREIGN KEY (medico_id) REFERENCES medico(id) ON DELETE CASCADE;

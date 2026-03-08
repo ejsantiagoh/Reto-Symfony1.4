@@ -1,0 +1,51 @@
+# Ruta home
+homepage:
+  url:   /
+  param: { module: medicos, action: index }
+
+# ← API RUTAS AQUÍ, ANTES de default
+api_show:
+  url:   /api/show/:id
+  param: { module: api, action: show }
+  requirements:
+    id: \d+
+
+api_view:
+  url:   /api
+  param: { module: api, action: index }
+
+# CRUDs
+medico:
+  class: sfDoctrineRouteCollection
+  options:
+    model:                Medico
+    module:               medico
+    prefix_path:          /medico
+    column:               id
+    with_wildcard_routes: true
+
+paciente:
+  class: sfDoctrineRouteCollection
+  options:
+    model:                Paciente
+    module:               paciente
+    prefix_path:          /paciente
+    column:               id
+    with_wildcard_routes: true
+
+cita:
+  class: sfDoctrineRouteCollection
+  options:
+    model:                Cita
+    module:               cita
+    prefix_path:          /cita
+    column:               id
+    with_wildcard_routes: true
+
+# Genéricas SIEMPRE AL FINAL
+default_index:
+  url:   /:module
+  param: { action: index }
+
+default:
+  url:   /:module/:action/*
